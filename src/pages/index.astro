@@ -1,0 +1,72 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import HeroArt from "../components/HeroArt.astro";
+const facts = [
+  { icon: "calendar", big: "2 years", small: "Of experience" },
+  { icon: "users", big: "50+", small: "Software users" },
+  { icon: "rocket", big: "2025", small: "Started professionally" },
+];
+// Each technology: its name and its logo file in public/logos (Modbus has none, so it gets a drawn icon).
+const tech = [
+  { icon: "server", name: "Backend", list: [["Java", "java"], ["Spring Boot", "springboot"], ["Hibernate", "hibernate"]] },
+  { icon: "monitor", name: "Frontend", list: [["React.js", "react"], ["JavaScript", "javascript"], ["HTML", "html5"], ["CSS", "css3"]] },
+  { icon: "database", name: "Database", list: [["MySQL", "mysql"], ["PostgreSQL", "postgresql"], ["SQLite", "sqlite"]] },
+  { icon: "plc", name: "Industrial", list: [["Siemens", "siemens"], ["Allen-Bradley", "rockwellautomation"], ["Modbus"], ["MQTT", "mqtt"]] },
+];
+// `icon` and `fact` fill the picture side where there is no public screenshot.
+const work = [
+  { href: "/projects/process-vessel-software", name: "Process Vessel Software", icon: "shield", fact: "21 CFR Part 11",
+    text: "Touch-screen control software for a pharma client, with audit trails and electronic signatures.", tags: ["JavaFX", "Siemens PLC", "SQLite"] },
+  { href: "/projects/bung-processor", name: "Bung Processor", icon: "sync", fact: "Desktop, web, mobile",
+    text: "One machine on three platforms, kept in sync through Spring Boot microservices.", tags: ["Spring Boot", "MQTT", "MySQL"] },
+  { href: "/projects/biogas-telemetry-gateway", name: "Biogas Telemetry Gateway", icon: "flame", fact: "Every 60 seconds",
+    text: "A Windows service that sends biogas plant data to a government portal, even after an internet failure.", tags: ["Java 21", "PLC4X", "SQLite"] },
+  { href: "/projects#cake-crumb", name: "Cake & Crumb", image: "/cake-crumb.jpg", code: "https://github.com/Akbarhusen3411/cake-crumb", site: "https://akbarhusen3411.github.io/cake-crumb/",
+    text: "An online store for a bakery, with cart, checkout, WhatsApp ordering and customer reviews.", tags: ["React.js", "Tailwind CSS", "Firebase"] },
+];
+---
+<Base title={"Akbarhusen Momin | Software Engineer and Web Developer"} description={"Java and Spring Boot software for industrial machines, plus complete websites in React.js. See my projects, experience and CV."} path="/" share={"Akbarhusen Momin | Software Engineer and Web Developer"}>
+<div class="wrap home">
+  <section class="intro">
+    <div class="intro-text">
+      <p class="hello">Hello, I'm Akbarhusen Momin</p>
+      <h1>Building software that connects the <em>digital</em> and <em>physical</em> world.</h1>
+      <p class="does-list">Software Engineer | Java &amp; Spring Boot | React.js</p>
+      <p class="lead">I specialize in software for industrial machines: Java applications that read PLCs, record every batch and show live data on desktop, web and mobile.</p>
+      <div class="btns"><a class="btn main" href="/projects">View my projects <Icon name="arrow" size={20} /></a><a class="btn" href="/Akbarhusen_Momin_CV.pdf" download><Icon name="download" size={20} /> Download CV</a></div>
+    </div>
+    <HeroArt />
+  </section>
+  <ul class="stats">
+    {facts.map((f) => <li><Icon name={f.icon} size={34} /><p><strong>{f.big}</strong>{f.small}</p></li>)}
+  </ul>
+  <section>
+    <div class="head"><div><p class="label">Core stack</p><h2>Technologies I work with</h2></div><a class="more-link" href="/skills">All skills <Icon name="arrow" size={18} /></a></div>
+    <ul class="tech">
+      {tech.map((t) => <li><div><h3 class="tech-name"><span class="tile"><Icon name={t.icon} size={22} /></span>{t.name}</h3><ul class="logos">{t.list.map(([name, logo]) => <li>{logo ? <img src={`/logos/${logo}.svg`} width="26" height="26" alt="" /> : <Icon name="plc" size={26} />}{name}</li>)}</ul></div></li>)}
+    </ul>
+  </section>
+  <section class="about-card">
+    <div class="about-photo"><img src="/akbarhusen.webp" width="832" height="832" loading="lazy" decoding="async" alt="Akbarhusen Momin" /></div>
+    <div>
+      <p class="label">About me</p>
+      <h2>From instrument mechanic to software engineer</h2>
+      <p>I trained as an instrument mechanic first, so I understand the machines as well as the code. Today I write the Java software that connects those machines to the people who use them, at IK Controls Private Limited.</p>
+      <a class="btn main" href="/about">More about me <Icon name="arrow" size={20} /></a>
+    </div>
+  </section>
+  <section>
+    <div class="head"><div><p class="label">My projects</p><h2>Featured work</h2></div><a class="more-link" href="/projects">Explore all projects <Icon name="arrow" size={18} /></a></div>
+    <div class="work">
+      {work.map((w) => (
+        <article>
+          <div class="thumb">{w.image ? <img src={w.image} width="1280" height="600" loading="lazy" decoding="async" alt={`${w.name} home page`} /> : <Fragment><Icon name={w.icon} size={34} /><strong>{w.fact}</strong></Fragment>}</div>
+          <div class="work-text"><h3><a href={w.href}>{w.name}</a></h3><p>{w.text}</p><ul class="tags">{w.tags.map((t) => <li>{t}</li>)}</ul>{w.site && <p class="try"><a href={w.site}><Icon name="globe" size={18} /> Live demo</a><a href={w.code}><Icon name="github" size={18} /> View code</a></p>}</div>
+          <div class="go"><span><Icon name="open" /></span></div>
+        </article>
+      ))}
+    </div>
+  </section>
+</div>
+</Base>

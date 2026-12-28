@@ -1,0 +1,15 @@
+---
+import Icon from "./Icon.astro";
+import { pages, more } from "../pages.js";
+const links = [...pages.filter((p) => p.href !== "/"), ...more, { name: "Privacy", href: "/privacy" }];
+---
+<footer class="foot"><div class="wrap">
+  <div class="foot-row">
+    <div class="brand"><img src="/favicon.svg" width="46" height="46" alt=""><div><strong>Akbarhusen Momin</strong><span class="does">Software Engineer and Web Developer</span><span>Gujarat, India</span></div></div>
+    <ul>{links.map((p) => <li><a href={p.href}>{p.name}</a></li>)}</ul>
+  </div>
+  <div class="foot-row legal">
+    <p>© 2026 Akbarhusen Momin</p>
+    <ul><li><a class="mail" href="mailto:akbarmomin0103@gmail.com"><Icon name="mail" size={18} /> <span>akbarmomin0103@gmail.com</span></a></li><li><a href="https://linkedin.com/in/akbar-husen-momin"><Icon name="linkedin" size={18} /> <span>LinkedIn</span></a></li><li><a href="https://github.com/Akbarhusen3411"><Icon name="github" size={18} /> <span>GitHub profile</span></a></li><li><a href="/Akbarhusen_Momin_CV.pdf" download><Icon name="download" size={18} /> <span>Download CV</span></a></li><li><a class="up" href="#top"><span>Back to top</span> <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
+  </div>
+</div></footer>

@@ -1,0 +1,53 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Icon from "../components/Icon.astro";
+import Footer from "../components/Footer.astro";
+const { title, share = title, description, path, heading, intro, label, icon = "code", cta = true, index = true } = Astro.props;
+const url = new URL(path, Astro.site).href;
+const image = new URL("/share.jpg", Astro.site).href;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+{index ? (
+  <Fragment>
+    <link rel="canonical" href={url}>
+    <meta property="og:type" content="website">
+    <meta property="og:url" content={url}>
+    <meta property="og:title" content={share}>
+    <meta property="og:site_name" content="Akbarhusen Momin">
+    <meta property="og:description" content={description}>
+    <meta property="og:image" content={image}>
+    <meta property="og:image:alt" content="Akbarhusen Momin, Software Engineer and Web Developer">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+  </Fragment>
+) : <meta name="robots" content="noindex">}
+<meta name="theme-color" content="#eaf3f4">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Public+Sans:wght@400..700&display=swap">
+<script is:inline src="/arrive.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<Header path={path} />
+<main id="main">
+{heading && <div class="band"><div class="wrap"><div>{label && <p class="label">{label}</p>}<h1 class="pg">{heading}</h1>{intro && <p>{intro}</p>}</div><div class="band-art"><span><Icon name={icon} size={44} /></span></div></div></div>}
+<slot />
+</main>
+{cta && <aside class="cta"><div class="wrap"><div class="panel">
+  <div><p class="label">Get in touch</p><h2>Let's work together!</h2><p>I am interested in Java backend, industrial automation and web development roles, remote or on-site. My notice period is 1 month.</p></div>
+  <div class="panel-links"><a href="https://github.com/Akbarhusen3411" aria-label="GitHub"><Icon name="github" size={32} /></a><a href="https://linkedin.com/in/akbar-husen-momin" aria-label="LinkedIn"><Icon name="linkedin" size={32} /></a><a href="mailto:akbarmomin0103@gmail.com" aria-label="Email"><Icon name="mail" size={32} /></a><a class="btn" href="/contact">Contact me <Icon name="arrow" size={20} /></a></div>
+</div></div></aside>}
+<Footer />
+<script src="../scripts/site.js"></script>
+</body>
+</html>

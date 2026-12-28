@@ -1,0 +1,21 @@
+{
+  "name": "akbarhusen-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "astro build && npx --yes wrangler@4.177.0 pages deploy dist --project-name akbarhusen-portfolio --branch main --commit-dirty=true"
+  },
+  "dependencies": {
+    "astro": "^7.5.3"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0",
+      "domutils": "4.1.2"
+    }
+  }
+}

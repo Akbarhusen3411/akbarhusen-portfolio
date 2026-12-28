@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+---
+<Base label="My journey" icon="briefcase" heading="Experience and education" intro="Software development at IK Controls Private Limited since January 2025." title={"Experience | Akbarhusen Momin, Software Engineer"} description={"Work experience and education of Akbarhusen Momin, Software Engineer at IK Controls Private Limited."} path="/experience" share={"Experience | Akbarhusen Momin, Software Engineer and Web Developer"}>
+<section id="experience" class="exp"><div class="wrap">
+  <p class="label">My career</p><h2>Work experience</h2>
+  <div class="job"><div><span class="tile"><Icon name="briefcase" size={30} /></span><h3 class="t">Software Engineer</h3><p class="for">IK Controls Private Limited, Ahmedabad</p><p class="when"><Icon name="calendar" size={18} /> April 2025 to present</p></div>
+    <ul>
+      <li><strong>5+ PLCs</strong> connected with Java drivers for Siemens, Mitsubishi, Allen-Bradley and XINJE.</li>
+      <li><strong>50+ users</strong> of the industrial automation software I develop and maintain.</li>
+      <li><strong>Java Windows service</strong> that reads a Siemens PLC every 60 seconds and sends biogas data to a government portal.</li>
+      <li><strong>21 CFR Part 11</strong> compliance modules for pharmaceutical software.</li>
+      <li><strong>Spring Boot</strong> REST APIs and microservices with user management, authentication and audit logging.</li>
+      <li><strong>Live machine data</strong> sent to web and mobile over MQTT, and shown on React.js dashboards.</li>
+      <li><strong>QR codes</strong> to trace batches, materials and equipment.</li>
+      <li><strong>LLM APIs</strong> connected to Spring Boot services, and MCP servers for AI coding agents.</li>
+      <li><strong>AI tools</strong> such as Claude, Google Antigravity, ChatGPT and GitHub Copilot, used to build and test services, applications and websites. I check every result by hand.</li>
+    </ul></div>
+  <div class="job"><div><span class="tile"><Icon name="code" size={30} /></span><h3 class="t">Trainee Software Engineer</h3><p class="for">IK Controls Private Limited, Ahmedabad</p><p class="when"><Icon name="calendar" size={18} /> January 2025 to March 2025</p></div>
+    <ul><li>Built CRUD features with JPA/Hibernate on MySQL, PostgreSQL and SQLite, and tested and debugged REST APIs in Postman.</li></ul></div>
+  <div class="job"><div><span class="tile"><Icon name="cap" size={30} /></span><h3 class="t">Education</h3></div><div>
+    <p><strong>Bachelor of Computer Applications</strong><br>T &amp; NSPCC, Boriavi, 2021 to 2024, CGPA&nbsp;8.90&nbsp;/&nbsp;10</p>
+    <p><strong>ITI, Instrument Mechanic</strong><br>Industrial Training Institute, Palana, 2018 to 2021</p></div></div>
+</div></section>
+</Base>

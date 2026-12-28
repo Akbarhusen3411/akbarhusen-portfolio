@@ -1,0 +1,69 @@
+---
+// The same content as public/Akbarhusen_Momin_CV.pdf. When one changes, change the other.
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+const skills = [
+  ["Backend", "Java, Spring Boot, REST APIs, microservices, MQTT, JPA/Hibernate"],
+  ["Desktop", "JavaFX, Java Swing"],
+  ["Frontend", "React.js, JavaScript, Tailwind CSS, HTML5, CSS3"],
+  ["Databases", "MySQL, PostgreSQL, SQLite"],
+  ["Industrial", "Siemens, Mitsubishi, Allen-Bradley and XINJE PLCs, Modbus TCP/RTU, Siemens S7, Ethernet/IP, analog and digital I/O"],
+  ["Compliance", "21 CFR Part 11, audit trails, electronic records and signatures, role-based access control"],
+  ["AI tools", "Claude, ChatGPT, Google Antigravity, GitHub Copilot, LLM API integration, Model Context Protocol (MCP)"],
+  ["Tools", "Git, GitHub, Postman, JUnit 5"],
+];
+const education = [
+  ["Bachelor of Computer Applications (BCA)", "T & NSPCC, Boriavi, Gujarat", "2021 to 2024, CGPA 8.90 / 10"],
+  ["ITI, Instrument Mechanic", "Industrial Training Institute, Palana", "2018 to 2021"],
+  ["Higher Secondary Certificate, Commerce", "AJ High School, Vaso", "2017"],
+  ["Secondary School Certificate", "Vivekanand Vidhyalay, Ahmedabad", "2015"],
+];
+const jobs = [
+  { role: "Software Engineer", dates: "April 2025 to present", points: [
+    "Connected 5+ PLCs by writing Java communication drivers for Siemens, Mitsubishi, Allen-Bradley and XINJE, using Modbus TCP/RTU, Siemens S7 and Ethernet/IP.",
+    "Used MQTT to sync live machine data from desktop systems to web and mobile clients.",
+    "Built REST APIs and microservices in Spring Boot, including user management, authentication and audit logging.",
+    "Built React.js dashboards on top of these APIs to show PLC, sensor and analog input data in real time.",
+    "Develop and maintain industrial automation software used by 50+ users.",
+    "Developed 21 CFR Part 11 compliance modules for pharmaceutical software.",
+    "Added QR code generation and scanning to trace batches, materials and equipment through production.",
+    "Connected LLM APIs to Spring Boot services, and set up MCP servers for AI coding agents.",
+    "Use Claude, Google Antigravity and other AI tools to build, refactor and test services, applications and websites, then check the results by hand before merging.",
+  ] },
+  { role: "Trainee Software Engineer", dates: "January 2025 to March 2025", points: [
+    "Built CRUD features with JPA/Hibernate on MySQL, PostgreSQL and SQLite.",
+    "Tested and debugged REST APIs in Postman.",
+    "Helped gather feature requirements with the team.",
+  ] },
+];
+const projects = [
+  ["Process Vessel Software", "JavaFX desktop application for a pharmaceutical process vessel, with a Siemens PLC, role-based access and 21 CFR Part 11 features."],
+  ["Biogas Telemetry Gateway", "Java Windows service that reads a Siemens S7 PLC every 60 seconds and sends the data to a government portal, with offline storage, operator alerts and 115 automated tests."],
+  ["Cake & Crumb", "Personal project: a bakery store in React.js with cart, checkout and WhatsApp ordering."],
+];
+---
+<Base label="My profile" icon="file" heading="CV" intro="Read it here, or download the two-page PDF." title={"CV | Akbarhusen Momin, Software Engineer"} description={"CV of Akbarhusen Momin, Software Engineer and Web Developer with 2 years of experience in Java, Spring Boot and industrial automation."} path="/cv" share={"CV | Akbarhusen Momin, Software Engineer and Web Developer"}>
+<section class="tinted"><div class="wrap"><div class="paper">
+  <div class="paper-top">
+    <div><h2>Akbarhusen Momin</h2><p>Software Engineer | Web Developer | Java, Spring Boot, Industrial Automation</p></div>
+    <a class="btn main" href="/Akbarhusen_Momin_CV.pdf" download><Icon name="download" size={20} /> Download CV</a>
+  </div>
+  <div class="paper-main">
+    <h3><Icon name="user" size={24} /> Summary</h3>
+    <p>Java and Spring Boot engineer with 2 years of experience in software development. Skilled in backend services, REST APIs, microservices and testing for enterprise and industrial automation systems, with experience in PLC communication, real-time dashboards, MQTT, databases and 21 CFR Part 11 compliance. Also builds complete websites with React.js and Tailwind CSS.</p>
+    <h3><Icon name="briefcase" size={24} /> Experience</h3>
+    <p class="for">IK Controls Private Limited, Ahmedabad</p>
+    {jobs.map((j) => <div class="post"><h4>{j.role}</h4><p>{j.dates}</p><ul>{j.points.map((p) => <li>{p}</li>)}</ul></div>)}
+    <h3><Icon name="code" size={24} /> Projects</h3>
+    <dl>{projects.map(([n, t]) => <div><dt>{n}</dt><dd>{t}</dd></div>)}</dl>
+    <p class="more"><a href="/projects">More projects</a></p>
+  </div>
+  <div class="paper-side">
+    <h3><Icon name="layers" size={24} /> Skills</h3>
+    <dl>{skills.map(([n, t]) => <div><dt>{n}</dt><dd>{t}</dd></div>)}</dl>
+    <h3><Icon name="cap" size={24} /> Education</h3>
+    <dl>{education.map(([n, a, b]) => <div><dt>{n}</dt><dd>{a}<br>{b}</dd></div>)}</dl>
+  </div>
+  <div class="paper-end"><a class="btn main" href="/Akbarhusen_Momin_CV.pdf" download><Icon name="download" size={20} /> Download CV</a></div>
+</div></div></section>
+</Base>

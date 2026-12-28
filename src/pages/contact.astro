@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+---
+<Base label="Get in touch" icon="mail" heading="Contact" intro="I am interested in Java backend, industrial automation and web development roles. Please use the form or email me directly." title={"Contact | Akbarhusen Momin, Software Engineer"} description={"Hire or contact Akbarhusen Momin about Java, industrial automation and web development roles."} path="/contact" share={"Contact | Akbarhusen Momin, Software Engineer and Web Developer"} cta={false}>
+<section class="contact"><div class="wrap contact-grid">
+  <form id="hire" class="form" action="mailto:akbarmomin0103@gmail.com" method="post" enctype="text/plain">
+    <label>Your name<input name="name" autocomplete="name" maxlength="80" placeholder="Full name" required></label>
+    <label>Your email<input name="email" type="email" autocomplete="email" maxlength="120" placeholder="name@company.com" required></label>
+    <label>Company (optional)<input name="company" autocomplete="organization" maxlength="100" placeholder="Company name"></label>
+    <label>Role you are hiring for<input name="role" maxlength="100" placeholder="Software Engineer" required></label>
+    <label class="wide">Message<textarea name="message" rows="6" maxlength="1200" placeholder="Tell me about the role, the project and the location" required></textarea></label>
+    <div class="wide send">
+      <button class="btn main" type="submit">Prepare email <Icon name="send" size={20} /></button>
+      <p class="note">This opens your email application with the message filled in, ready for you to review and send.</p>
+    </div>
+    <p class="note wide" role="status"></p>
+  </form>
+  <div class="reach">
+    <h2>Contact details</h2>
+    <dl>
+      <div><dt><Icon name="mail" size={18} /> Email</dt><dd><a href="mailto:akbarmomin0103@gmail.com">akbarmomin0103@gmail.com</a></dd></div>
+      <div><dt><Icon name="briefcase" size={18} /> Current role</dt><dd>Software Engineer at IK Controls Private Limited</dd></div>
+      <div class="half"><dt><Icon name="pin" size={18} /> Location</dt><dd>Gujarat, India</dd></div>
+      <div class="half"><dt><Icon name="clock" size={18} /> Notice period</dt><dd>1 month</dd></div>
+      <div><dt><Icon name="globe" size={18} /> Open to</dt><dd>Remote or on-site work</dd></div>
+    </dl>
+    <div class="btns">
+      <a class="btn main mail" href="mailto:akbarmomin0103@gmail.com"><Icon name="mail" size={20} /> Email me</a>
+      <a class="btn" href="https://linkedin.com/in/akbar-husen-momin"><Icon name="linkedin" size={18} /> LinkedIn</a>
+      <a class="btn" href="https://github.com/Akbarhusen3411"><Icon name="github" size={18} /> GitHub</a>
+      <a class="btn" href="/Akbarhusen_Momin_CV.pdf" download aria-label="Download CV"><Icon name="download" size={18} /> <span><span class="roomy">Download </span>CV</span></a>
+    </div>
+  </div>
+</div></section>
+</Base>

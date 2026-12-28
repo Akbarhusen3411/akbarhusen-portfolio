@@ -1,0 +1,16 @@
+---
+import { pages } from "../pages.js";
+import Icon from "./Icon.astro";
+const { path } = Astro.props;
+---
+<header class="bar"><div class="wrap"><nav aria-label="Main">
+  <a class="me" href="/"><img src="/favicon.svg" width="42" height="42" alt="" decoding="sync"><span>Akbarhusen Momin<small>Software Engineer</small></span></a>
+  <button type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <div id="menu">
+    {pages.map((p) => <a href={p.href} aria-current={p.href === path ? "page" : path?.startsWith(p.href + "/") ? "true" : undefined}><span class="menu-ico"><Icon name={p.icon} size={19} /></span>{p.name}</a>)}
+    <a class="extra" href="/Akbarhusen_Momin_CV.pdf" download><span class="menu-ico"><Icon name="download" size={19} /></span>Download CV</a>
+  </div>
+  <div class="acts">
+    <a class="btn main" href="/contact"><span>Contact<span class="roomy"> me</span></span></a>
+  </div>
+</nav></div></header>

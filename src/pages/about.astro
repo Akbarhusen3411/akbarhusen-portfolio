@@ -1,0 +1,46 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+const facts = [
+  { icon: "briefcase", big: "2 years", small: "Of experience" },
+  { icon: "users", big: "50+", small: "Software users" },
+  { icon: "rocket", big: "2025", small: "Career start" },
+];
+const work = [
+  { icon: "server", name: "Backend Engineering", text: "Java, Spring Boot, REST APIs, microservices" },
+  { icon: "plc", name: "Industrial Automation", text: "PLC integration, Siemens S7, Modbus, MQTT" },
+  { icon: "monitor", name: "Modern Web Development", text: "React.js, JavaScript, Tailwind CSS" },
+  { icon: "shield", name: "Enterprise Solutions", text: "Secure apps, audit trails, 21\u00a0CFR Part\u00a011" },
+  { icon: "spark", name: "AI & Innovation", text: "LLM integrations, MCP, intelligent workflows" },
+];
+// [name, logo file in public/logos]
+const tech = [["Java", "java"], ["Spring Boot", "springboot"], ["React.js", "react"], ["MySQL", "mysql"], ["PostgreSQL", "postgresql"], ["SQLite", "sqlite"], ["Siemens", "siemens-wide"], ["Allen-Bradley", "rockwellautomation"], ["MQTT", "mqtt"]];
+---
+<Base title={"About | Akbarhusen Momin, Software Engineer"} description={"Akbarhusen Momin builds software that connects the digital world to the real one: Java, Spring Boot, React.js, industrial automation and AI integrations."} path="/about" share={"About | Akbarhusen Momin, Software Engineer and Web Developer"}>
+<section id="about"><div class="wrap">
+  <div class="me-card">
+    <div class="me-photo"><img src="/akbarhusen-suit.webp" width="832" height="1020" alt="Akbarhusen Momin" fetchpriority="high" /></div>
+    <div class="me-text">
+      <p class="label">About me</p>
+      <h1>I build software that connects the <em>digital</em> world to the <em>real one.</em></h1>
+      <p>I'm <strong>Akbarhusen Momin</strong>, a Software Engineer with 2 years of experience in building intelligent, scalable, and reliable solutions across backend engineering, modern web development, and industrial automation.</p>
+      <p>My expertise lies in Java, <strong>Spring Boot, React.js</strong>, and real-time machine monitoring using Siemens, Mitsubishi, Allen-Bradley, and XINJE PLCs, with protocols like Modbus and MQTT.</p>
+      <p>I also develop secure enterprise applications with 21&nbsp;CFR Part&nbsp;11 compliance, and explore AI innovations to build smarter solutions.</p>
+      <blockquote>I don't just write code to make things work. I engineer solutions designed to make a difference.</blockquote>
+      <ul class="stats">{facts.map((f) => <li><Icon name={f.icon} size={30} /><p><strong>{f.big}</strong>{f.small}</p></li>)}</ul>
+    </div>
+  </div>
+  <div class="me-more">
+    <div>
+      <h2>What defines my work</h2>
+      <ul class="modules">{work.map((w) => <li><span class="tile"><Icon name={w.icon} size={26} /></span><div><h3>{w.name}</h3><p>{w.text}</p></div></li>)}</ul>
+    </div>
+    <div>
+      <h2>Technologies I work with</h2>
+      <ul class="chips">{tech.map(([name, logo]) => <li>{logo === "siemens-wide" ? <img class="wide" src={`/logos/${logo}.svg`} width="96" height="16" alt={name} /> : <Fragment><img src={`/logos/${logo}.svg`} width="28" height="28" alt="" />{name}</Fragment>}</li>)}</ul>
+      <p class="motto">Turning ideas into innovative solutions</p>
+    </div>
+  </div>
+  <div class="btns me-btns"><a class="btn main" href="/projects">View my projects <Icon name="arrow" size={20} /></a><a class="btn" href="/Akbarhusen_Momin_CV.pdf" download><Icon name="download" size={20} /> Download CV</a></div>
+</div></section>
+</Base>

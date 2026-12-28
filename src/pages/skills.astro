@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import CoreStack from "../components/CoreStack.astro";
+const build = [
+  { icon: "server", name: "Backend and REST APIs", text: "Spring Boot services that keep business data safe and available to every application that needs it.",
+    does: ["REST APIs and microservices", "User management and authentication", "Audit logging", "Data access with JPA/Hibernate on MySQL, PostgreSQL and SQLite"], seen: "Bung Processor", href: "/projects/bung-processor" },
+  { icon: "plc", name: "PLC and machine data", text: "Java software that reads industrial machines and delivers live values to the people who need them.",
+    does: ["Drivers for Siemens, Mitsubishi, Allen-Bradley and XINJE", "Modbus TCP/RTU, Siemens S7 and Ethernet/IP", "Live data over MQTT", "Windows services that collect data all day", "Analog and digital I/O signals"], seen: "Biogas Telemetry Gateway", href: "/projects/biogas-telemetry-gateway" },
+  { icon: "monitor", name: "Desktop and web interfaces", text: "Screens for machine operators on the factory floor, and dashboards for everyone else.",
+    does: ["Desktop applications in JavaFX and Java Swing", "React.js dashboards with live machine data", "Responsive websites with JavaScript, Tailwind CSS, HTML5 and CSS3"], seen: "HG Automation India", href: "/projects#hg-automation" },
+  { icon: "shield", name: "Compliance and traceability", text: "The records that pharmaceutical software has to keep, built into the application.",
+    does: ["21 CFR Part 11 features", "Audit trails, electronic records and electronic signatures", "Role-based access", "QR codes to trace batches, materials and equipment"], seen: "Process Vessel Software", href: "/projects/process-vessel-software" },
+  { icon: "spark", name: "AI integration", text: "Language models connected to existing software, with checks on what comes back.",
+    does: ["LLM APIs connected to Spring Boot over REST", "Structured response parsing and error handling", "Model Context Protocol (MCP) servers for AI coding agents"], seen: "My experience", href: "/experience" },
+  { icon: "tools", name: "Testing and tools", text: "Automated tests, and AI tools used daily with all output reviewed before use.",
+    does: ["Git, GitHub and Postman", "Automated tests with JUnit 5", "Claude, ChatGPT, Google Antigravity and GitHub Copilot"], seen: "My GitHub projects", href: "/github" },
+];
+---
+<Base label="What I know" icon="layers" heading="Skills" intro="The technologies I use, and what I build with them." title={"Skills | Akbarhusen Momin, Software Engineer"} description={"Java, Spring Boot, microservices, Hibernate, MySQL, PostgreSQL and React.js, plus PLC communication, desktop and web interfaces, 21 CFR Part 11 and AI integration."} path="/skills" share={"Skills | Akbarhusen Momin, Software Engineer and Web Developer"}>
+<section class="tinted"><div class="wrap">
+  <p class="label">Core stack</p><h2>Core skills</h2>
+  <CoreStack />
+</div></section>
+<section id="build"><div class="wrap">
+  <p class="label">My services</p><h2>What I build</h2>
+  <div class="services">
+    {build.map((s) => (
+      <article>
+        <div><span class="tile"><Icon name={s.icon} size={30} /></span><h3>{s.name}</h3><p>{s.text}</p></div>
+        <ul>{s.does.map((d) => <li>{d}</li>)}</ul>
+        <p class="seen">See it in<a href={s.href}>{s.seen}</a></p>
+      </article>
+    ))}
+  </div>
+</div></section>
+</Base>

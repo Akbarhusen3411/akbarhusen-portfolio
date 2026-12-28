@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+const user = "https://github.com/Akbarhusen3411";
+const repos = [
+  { name: "Cake & Crumb", repo: "cake-crumb", text: "Online storefront for a bakery, with a menu, cart, checkout by UPI or cash on delivery, and customer reviews.", tags: ["React.js", "Vite", "Firebase"], site: "https://akbarhusen3411.github.io/cake-crumb/" },
+  { name: "HG Automation India", repo: "hgautomationindia", text: "Personal project: a website for my brother's industrial automation company.", tags: ["React 19", "Tailwind CSS", "Node.js", "Express"], site: "https://akbarhusen3411.github.io/hgautomationindia/" },
+];
+---
+<Base label="Open code" icon="github" heading="GitHub" intro="Code you can open and read." title={"GitHub | Akbarhusen Momin, Software Engineer"} description={"Public GitHub projects by Akbarhusen Momin: Cake & Crumb and HG Automation India."} path="/github" share={"GitHub | Akbarhusen Momin, Software Engineer and Web Developer"}>
+<section><div class="wrap">
+  <div class="head"><div><p class="label">My repositories</p><h2>Public projects</h2></div><a href={user}>Akbarhusen3411 on GitHub</a></div>
+  <div class="repos">
+    {repos.map((r) => (
+      <article>
+        <p class="path"><Icon name="github" size={22} /> Akbarhusen3411/{r.repo}</p>
+        <h3>{r.name}</h3>
+        <p>{r.text}</p>
+        <ul class="tags">{r.tags.map((t) => <li>{t}</li>)}</ul>
+        <div class="btns"><a class="btn main" href={`${user}/${r.repo}`}><Icon name="code" size={20} /> View code</a><a class="btn" href={r.site}><Icon name="open" size={20} /> Visit website</a></div>
+      </article>
+    ))}
+  </div>
+</div></section>
+<section class="tinted"><div class="wrap split">
+  <div><p class="label">At work</p><h2>Work that is not public</h2></div>
+  <div>
+    <p>I built Process Vessel Software, Bung Processor and Biogas Telemetry Gateway at IK Controls Private Limited, so their code is not on my GitHub. The Projects page explains what each one does and which parts I worked on.</p>
+    <a class="btn" href="/projects">See these projects <Icon name="arrow" size={20} /></a>
+  </div>
+</div></section>
+</Base>

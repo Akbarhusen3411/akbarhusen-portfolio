@@ -1,0 +1,32 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import { apps } from "../../projects.js";
+export const getStaticPaths = () => apps.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: apps[(i + 1) % apps.length] } }));
+const { p, next } = Astro.props;
+---
+<Base label={p.kind} icon={p.icon} heading={p.name} intro={`${p.sector}, IK Controls Private Limited`} title={`${p.name} | Projects | Akbarhusen Momin`} description={p.text} path={`/projects/${p.slug}`} share={`${p.name} | Akbarhusen Momin, Software Engineer and Web Developer`}>
+<section><div class="wrap study">
+  <div class="study-main">
+    <p class="lead">{p.text}</p>
+    <h2>How it works</h2>
+    <ol class="steps">{p.steps.map((t) => <li>{t}</li>)}</ol>
+    <h2>Key modules</h2>
+    <ul class="modules">{p.modules.map(([a, , c], i) => <li><span class="tile"><Icon name={p.icons[i]} size={26} /></span><div><h3>{a}</h3><p>{c[0].toUpperCase() + c.slice(1)}</p></div></li>)}</ul>
+  </div>
+  <aside class="study-side" aria-label="Project facts">
+    <h2>Project facts</h2>
+    <dl>
+      <div><dt><Icon name="monitor" size={20} /> Type</dt><dd>{p.kind}</dd></div>
+      <div><dt><Icon name="globe" size={20} /> Industry</dt><dd>{p.sector}</dd></div>
+      <div><dt><Icon name="building" size={20} /> Company</dt><dd>IK Controls Private Limited</dd></div>
+      {p.part && <div><dt><Icon name="user" size={20} /> My part</dt><dd>{p.part}</dd></div>}
+      {p.more && <div><dt><Icon name="check" size={20} /> Use</dt><dd>{p.more}</dd></div>}
+      {p.status && <div><dt><Icon name="clock" size={20} /> Status</dt><dd>{p.status}</dd></div>}
+    </dl>
+    <h3><Icon name="code" size={20} /> Technologies</h3>
+    <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
+  </aside>
+  <nav class="study-nav" aria-label="Projects"><a class="btn" href="/projects">All projects</a><a class="btn main" href={`/projects/${next.slug}`}>Next: {next.name} <Icon name="arrow" size={20} /></a></nav>
+</div></section>
+</Base>

@@ -1,0 +1,17 @@
+---
+import Icon from "./Icon.astro";
+// The main skills, each with the work that shows it. Shown on Home and Skills.
+const stack = [
+  { logo: "java", name: "Java", group: "Backend", work: "PLC communication drivers and desktop applications in JavaFX and Swing." },
+  { logo: "springboot", name: "Spring Boot", group: "Backend", work: "REST APIs with user management, authentication and audit logging." },
+  { icon: "layers", name: "Microservices", group: "Backend", work: "Services that synchronize the Bung Processor desktop, web and mobile applications." },
+  { logo: "hibernate", name: "Hibernate", group: "Database", work: "Data access and CRUD features developed with JPA/Hibernate." },
+  { logo: "mysql", name: "MySQL", group: "Database", work: "Storage for Bung Processor data uploaded from the desktop application." },
+  { logo: "postgresql", name: "PostgreSQL", group: "Database", work: "CRUD features developed on PostgreSQL through JPA/Hibernate." },
+  { icon: "plc", name: "PLC drivers", group: "Industrial", work: "Java drivers for Siemens, Mitsubishi, Allen-Bradley and XINJE." },
+  { logo: "react", name: "React.js", group: "Web", work: "Dashboards that show live machine data from Spring Boot APIs." },
+];
+---
+<ul class="stack">
+  {stack.map((s) => <li><span class="tile">{s.logo ? <img src={`/logos/${s.logo}.svg`} width="32" height="32" alt="" /> : <Icon name={s.icon} size={30} />}</span><small>{s.group}</small><strong>{s.name}</strong><p>{s.work}</p></li>)}
+</ul>

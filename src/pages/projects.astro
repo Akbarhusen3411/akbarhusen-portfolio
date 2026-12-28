@@ -1,0 +1,60 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import BakeryShots from "../components/BakeryShots.astro";
+import HgShots from "../components/HgShots.astro";
+import { apps } from "../projects.js";
+const sites = [
+  { id: "hg-automation", kind: "Personal project", name: "HG Automation India", Picture: HgShots, text: "Website for my brother's industrial automation company.",
+    points: [["Services", "presented on a single page, with details for each one."], ["Responsive", "on phones, tablets and computers, with large touch targets."], ["Contact form API", "in Node.js and Express, with validation and rate limiting."]],
+    tags: ["React 19", "Tailwind CSS", "Node.js", "Express"], site: "https://akbarhusen3411.github.io/hgautomationindia/", code: "https://github.com/Akbarhusen3411/hgautomationindia" },
+  { id: "cake-crumb", kind: "Personal project", name: "Cake & Crumb", Picture: BakeryShots, text: "Online store for a bakery.",
+    points: [["Cart and checkout", "by UPI or cash on delivery."], ["WhatsApp ordering", "that opens a chat with the order summary filled in."], ["Reviews and chatbot", "with star ratings, admin moderation and help placing orders."]],
+    tags: ["React.js", "Tailwind CSS", "Bootstrap", "Firebase"], site: "https://akbarhusen3411.github.io/cake-crumb/", code: "https://github.com/Akbarhusen3411/cake-crumb" },
+];
+---
+<Base label="My work" icon="code" heading="Projects" intro="Twelve industrial applications developed at IK Controls Private Limited, and two websites." title={"Projects | Akbarhusen Momin, Software Engineer"} description={"Twelve applications for sterilizers, dryers, granulators, process vessels, filling machines, chambers and biogas plants, plus HG Automation India and Cake & Crumb, by Akbarhusen Momin."} path="/projects" share={"Projects | Akbarhusen Momin, Software Engineer and Web Developer"}>
+<section><div class="wrap">
+  <p class="jump"><a href="#industrial-applications"><Icon name="plc" size={20} /> Industrial applications</a><a href="#websites"><Icon name="globe" size={20} /> Websites</a></p>
+  <p class="label">At IK Controls Private Limited</p><h2 id="industrial-applications">Industrial applications</h2>
+  <div class="apps">
+    {apps.map((p) => (
+      <article class="app" id={p.id}>
+        <header>
+          <Icon name={p.icon} size={36} />
+          <h3>{p.name}</h3>
+          <p>{p.sector}</p>
+          <p class="kind">{p.kind}</p>
+        </header>
+        <div class="app-text">
+          <p>{p.text}</p>
+          <ul class="parts">{p.modules.map(([a, b]) => <li><strong>{a}</strong><span>{b}</span></li>)}</ul>
+          <div class="app-foot">
+            <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
+            <a class="btn open" href={`/projects/${p.slug}`} aria-label={`Explore project: ${p.name}`}>Explore project <Icon name="arrow" size={20} /></a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+  <button class="btn more-apps" type="button">Show {apps.length - 5} more projects <Icon name="down" size={20} /></button>
+</div></section>
+<section class="tinted"><div class="wrap">
+  <p class="label">Personal projects</p><h2 id="websites">Websites</h2>
+  <div class="sites">
+    {sites.map((p) => (
+      <article id={p.id}>
+        <div class="pic"><p.Picture /></div>
+        <div class="site-text">
+          <p class="kind">{p.kind}</p>
+          <h3>{p.name}</h3>
+          <p>{p.text}</p>
+          <ul>{p.points.map(([a, b]) => <li><strong>{a}</strong> {b}</li>)}</ul>
+          <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
+          <div class="btns"><a class="btn main" href={p.site}><Icon name="open" size={20} /> Visit website</a><a class="btn" href={p.code}><Icon name="github" size={20} /> View code</a></div>
+        </div>
+      </article>
+    ))}
+  </div>
+</div></section>
+</Base>

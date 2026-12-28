@@ -1,0 +1,9 @@
+node_modules
+dist
+.astro
+.wrangler
+
+# Private working notes: keep them out of the public repository
+CLAUDE.md
+.claude
+.env*
